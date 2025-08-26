@@ -1,0 +1,207 @@
+<div class="bac-account container">
+    <div class="row">
+        <div class="col-md-12 ">
+            <div class="openaccount">
+                <h2>企业月结账户</h2>
+            </div>
+            <div class="info-text">
+                <p>
+                    请在提交前仔细审查您提供的信息。如果信息不正确或不齐全，将延误贵司月结申请审核。
+                </p>
+            </div>
+            <!-- Contact Info -->
+            <div class="review-info review-info-border-top">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h3>联系信息</h3>
+                        <div class="info-row">
+                            <div class="full-name-box">
+                                <label>姓名(必须与居民身份证一致)</label>
+                                <span>{{fname}}</span>
+                            </div>
+                            <div class="title-box">
+                                <label>尊称</label>
+                                <span>{{title}}</span>
+                            </div>
+                            
+                        </div>
+                        <div class="info-row">                                
+                            <label>公司职位</label>
+                            <span>{{designation}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>电子邮箱</label>
+                            <span>{{email}}</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <h3 class="hidden-xs">&nbsp;</h3>    
+                        <div class="info-row">                                
+                            <label>移动电话号码 1</label>
+                            <span>{{mobileNumber1}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>城市区号 - 固定电话号码 - 电话分机号码</label>
+                            <span>{{land}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>移动电话号码 2</label>
+                            <span>{{mobileNumber2}}</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="edit-button">
+                            <button (click)="gotoContact()">修改</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Company Info -->
+            <div class="review-info">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h3>公司信息</h3>
+                        <div class="info-row">                                
+                            <label>公司中文名称(必须与营业执照注册一致)</label>
+                            <span>{{cmpcn}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>公司英文名称(若无英文名称，请用汉语拼音)</label>
+                            <span>{{cmpen}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>纳税人识别号或统一社会信用代码</label>
+                            <span>{{taxPayerID}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>营业执照性质</label>
+                            <span>{{bustype}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>公司业务性质</label>
+                            <span>
+                                {{busnature}}
+                                <div *ngIf="busnature=='其他(请注明)'">
+                                    <span>{{businessNatureOther}}</span>
+                                </div>
+                            </span>                            
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <h3 class="hidden-xs">&nbsp;</h3>    
+                        <div class="info-row">                                
+                            <label>省份/直辖市</label>
+                            <span>{{provinceList}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>城市</label>
+                            <span>广州</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>邮政编码</label>
+                            <span>{{cmppostal}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>公司营业执照注册地址</label>
+                            <span>{{cmpadr}}</span>
+                        </div>
+                        <!-- <div class="info-row">                                
+                            <label>账单地址</label>
+                            <div *ngIf="billingOption =='是'">
+                                <span>{{cmpadr}}, {{provinceList}}, 广州 - {{cmppostal}}</span>
+                            </div>
+                            <div *ngIf="billingOption !=='是'">
+                                <span>{{biladr}}, {{provinceList}}, 广州 - {{bilpostal}}</span>
+                            </div>
+                        </div>
+                        <div class="info-row">                                
+                            <label>否(请注明原因及账单地址)</label>
+                            <span>{{bilreason}}</span>
+                        </div>
+                        <div class="info-row">                                
+                            <label>取件地址</label>
+                            <div *ngIf="pickupOption == '是' && billingOption !=='是'">
+                                <span>{{biladr}}, {{provinceList}}, 广州 - {{bilpostal}}</span>
+                            </div>
+                            <div *ngIf="pickupOption == '是' && billingOption =='是'">
+                                <span>{{cmpadr}}, {{provinceList}}, 广州 - {{cmppostal}}</span>
+                            </div>
+                            <div *ngIf="pickupOption !=='是'">
+                                <span>{{shippingAddress}}, {{provinceList}}, 广州 - {{shippostal}}</span>
+                            </div>
+                        </div> -->
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="edit-button">
+                            <button (click)="gotoCompany()">修改</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Billing Info -->
+                <div class="review-info">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h3>帐单资料</h3>
+                        <div class="info-row">                                
+                            <label>账单地址</label>
+                            <div *ngIf="billingOption =='是'">
+                                <span>{{cmpadr}}, {{provinceList}}, 广州 - {{cmppostal}}</span>
+                            </div>
+                            <div *ngIf="billingOption !=='是'">
+                                <span>{{biladr}}, {{provinceList}}, 广州 - {{bilpostal}}</span>
+                            </div>
+                        </div>
+                        <div class="info-row">                                
+                            <label>否(请注明原因及账单地址)</label>
+                            <span>{{bilreason}}</span>
+                        </div>                 
+                    </div>
+                    <div class="col-sm-5">
+                        <h3 class="hidden-xs">&nbsp;</h3>    
+                        <!-- <div class="info-row">                                
+                            <label>纳税人类别</label>
+                            <span>{{taxTypeOption}}</span>
+                        </div> -->
+                        <div class="info-row">                                
+                            <label>请提供电邮地址以作收取账单之用</label>
+                            <span>电子邮箱 1: {{statementOption}}</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="edit-button">
+                            <button (click)="gotoBilling()">修改</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Shipping Info -->
+                <div class="review-info">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h3>托运需求</h3>
+                        <div class="info-row">                                
+                            <label>您在一周内需要托运服务吗?</label>
+                            <span>{{taxTypeOption}} (我们的客服人员会尽快与您联系以提供临时信用安排)</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                       <h3 class="hidden-xs">&nbsp;</h3>     
+                       <div class="info-row">                                
+                            <label>如果您在托运上有任何需求，请于以下填写。</label>
+                            <span>{{shippingNeeds}}</span>
+                        </div>                       
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="edit-button">
+                            <button (click)="gotoShipping()">修改</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="review-button final-submit">
+            <button class="fedex-button fedex-button-orange" type="submit" (click)="gotoCompletion()">审核表格</button>
+        </div>
+    </div>
+</div>

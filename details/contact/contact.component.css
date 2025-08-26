@@ -1,0 +1,205 @@
+ .contact-container, .company-container, .billing-container, .shipping-container{
+    padding: 20px 20px 0;
+  }
+  .error-message {
+    font-size: 12px;
+    -webkit-animation: 2s alertAnim forwards;
+    animation: 2s alertAnim forwards;
+    color:#E8002E;
+    text-align: left;
+    display: block;
+    position: relative;
+    top: -2px;
+    left: 20px;
+    font-weight: 400;
+  }
+  @media screen and (min-width: 768px){
+    .mat-form-field{
+      width: 100%;
+      border-right: solid 2px #fff;      
+    }
+    .half-width{
+      width: 50%;
+      float: left;
+    }
+    .title-field{
+      width: 30%;
+      float: left;
+    }
+    .full-name-field{
+      width: 70%;
+      float: left;
+    }
+    .position-field{
+      width: 100%;
+    }
+    .email-field{
+      width: 100%;
+    } 
+    .contact-container .row{
+        margin: 0;
+    }
+  }
+
+  /*company */
+  .billing-note{
+      font-size: 16px;    
+      padding: 20px 0px;
+  }
+  .billing-address-license{
+      font-size: 16px;
+      text-transform: uppercase;
+      padding-bottom: 15px;
+  }
+  .mat-radio-button {
+      width: 150px;
+  }
+  .company-billing{
+      padding-top: 15px;
+  }
+  .pickup-address{
+      font-size: 16px;
+      text-transform: uppercase;
+      font-weight: bold;
+      padding: 20px 0px 15px;
+  }
+  @media screen and (min-width: 768px){
+    .mat-form-field{
+      width: 100%;
+      border-right: solid 2px #fff;      
+    }
+      .half-width{
+      width: 50%;
+      float: left;
+    }
+      .small-width{
+          width:33.33%;
+          float: left;
+      }
+    .company-container .row {
+        margin: 0;
+    }
+  
+  }
+  @media screen and (max-width: 767px){
+      .company-container{
+          padding: 20px 0px;
+      }
+      .company-container .row {
+          margin: 0;
+      }
+  }
+
+  /*Billing*/
+  .tick-box{
+      clear: both;
+      padding: 20px 0px;
+  }
+  .tax-payer{
+      min-height: 30px;
+      font-size: 16px;
+      margin-top: 20px;
+  }
+  .tax-payer.help-tooltip .help-icon {
+      top: -3px;
+      background: #fff;
+      padding-top: 0;
+      height: 20px;
+      position: relative;
+      margin-left: 10px;
+      vertical-align: text-top;
+      display: inline-block;
+  }
+  .tax-payer.help-tooltip .help-text {
+      top: 25px;
+      left: 0;
+  }
+  .billing-statment{
+      width: auto;
+      font-size: 18px;
+      padding: 15px 0px;
+      clear: both;
+  }
+  .statement-val-form{
+      padding-top: 20px;
+  }
+  @media screen and (min-width: 768px){
+    .mat-form-field{
+      width: 100%;
+      border-right: solid 2px #fff;      
+    }
+      .half-width{
+      width: 50%;
+      float: left;
+    }
+    .billing-container .row {
+        margin: 0;
+    }
+  }
+  @media screen and (max-width: 767px){
+      .billing-container{
+          padding: 20px 0px;
+      }
+      .billing-container .row {
+          margin: 0;
+      }
+  }
+  
+  /*shipping*/
+    .tick-box{
+        clear: both;
+        padding: 0 0px 20px;
+        font-size: 16px;
+    }
+    .shipping-container .help-tooltip .help-icon {
+        top: 7px;
+        left: 5px;
+        background: #fff;
+        padding-top: 0;
+        height: 20px;
+    }
+    .shipping-container .help-tooltip .help-text {
+        top: 40px;
+    }
+    .shipping-statment{
+        font-size: 16px;
+        padding: 0 0px 15px;
+        clear: both;
+    }
+    .tax-payer-option{
+        width: 280px;
+    }
+    @media screen and (min-width: 768px){
+      .mat-form-field{
+        width: 100%;
+        border-right: solid 2px #fff;      
+      }
+      .shipping-container .row {
+          margin: 0;
+      }
+    }
+    @media screen and (min-width: 980px){
+        .shipping-container .help-tooltip .help-text {
+            left: 135px;
+          }
+      }
+      @media screen and (min-width: 320px) and (max-width: 600px) and (orientation:landscape){
+        .shipping-container .help-tooltip .help-text {
+              left:0;
+              top: 30px;
+          }
+      }
+      @media screen and (min-width: 320px) and (max-width: 600px) and (orientation:portrait){
+        .shipping-container .help-tooltip .help-text {
+              left:90px;
+              top: 30px;
+          }
+      }
+    @media screen and (max-width: 767px){
+        .shipping-container{
+            padding: 20px 0px;
+        }
+        .shipping-container .row {
+            margin: 0;
+        }
+    }

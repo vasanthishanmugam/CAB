@@ -1,0 +1,22 @@
+import { Component, OnInit } from '@angular/core';
+import { RouterModule, Routes, Router  } from '@angular/router';
+
+@Component({
+  selector: 'app-landing',
+  templateUrl: './landing.component.html',
+  styleUrls: ['./landing.component.css']
+})
+
+export class LandingComponent implements OnInit {
+
+  constructor(private router: Router){
+  }
+ ngOnInit() {
+   
+  }
+
+  gotoAccount(){
+    window.scrollTo(0, 0);
+    this.router.navigate(['/details']);
+  }
+}

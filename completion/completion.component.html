@@ -1,0 +1,79 @@
+<div class="bac-account container">
+    <div class="row">
+        <div class="col-md-12 ">
+            <div class="openaccount">
+                <h2>企业月结账户</h2>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <h3 class="thank-you-title">感谢您选择联邦快递</h3>
+                <div class="reference-info">
+                    您的申请编号是 <b>{{refNum}}</b>                   
+                </div>
+                <div class="thankyou-text">
+                    您将在一个工作日内通过电邮收到您的FedEx账号(9位数)。若一个工作日后仍未收到，请查看垃圾邮箱或与我们联系*。
+                </div>
+                <div class="completion-section">
+                   <div class="download-info">
+                    <img src="../../assets/images/icon_documents2.svg" alt="Download">
+                    <p>提交所需文件</p>
+                   </div>
+                  <div class="completion-box">
+                    <ol>
+                        <li>请<b>下载</b>并<b>打印</b>所需表格,按照里面的说明来完成您的月结信用申请(请勿用环保纸或传真件热敏纸)。您也将会收到一封附有所需表格的感谢电邮以便您稍后打印。</li>
+                    </ol>
+                    <div class="review-button download-btn">
+                        <button class="fedex-button fedex-button-orange">下载</button>
+                    </div>
+                    <ol>
+                        <li>在所需文件上<b>签署</b>并<b>加盖有效公章,</b> 然后一并交给上门取件的联邦快递速递员或邮寄到<a href="../../assets/pdf/FedExLocations_3 regions.pdf" target="_blank">您所在地区的联邦快递分公司</a>。</li>
+                    </ol>
+                  </div>
+                </div>
+                <div class="note">
+                  <p>* 为了能成功收到我们的电邮，请将@fedex.com添加到您可信发件人列表(白名单)中。</p>                 
+                </div>
+                
+                <div class="feedback">
+                    <div class="feedback-entry">
+                    <form [formGroup]="feedbackform">
+                      <div id="feedback-form" *ngIf="disableCommentsection!='yes'">
+                          <p>您如何评价您的体验？</p>
+                          <div class="rating">
+                                <input type="radio" value="5" [checked]="rating===5" formControlName="ratingVal"/>
+                                <label (click)='onClick(5)'>5 stars</label>
+                            
+                                <input type="radio" value="4" [checked]="rating===4" formControlName="ratingVal"/>
+                                <label (click)='onClick(4)'>4 stars</label>
+                            
+                                <input type="radio" value="3" [checked]="rating===3" formControlName="ratingVal"/>
+                                <label (click)='onClick(3)'>3 stars</label>
+                            
+                                <input type="radio" value="2" [checked]="rating===2" formControlName="ratingVal"/>
+                                <label (click)='onClick(2)'>2 stars</label>
+                            
+                                <input type="radio" value="1" [checked]="rating===1" formControlName="ratingVal"/>
+                                <label (click)='onClick(1)'>1 star</label>
+                            </div>
+                          <div id="hide-box">
+                            <div class="about-your-exp" [ngStyle]="{'border':!allowSubmit === true ? 'border: solid 1px #e3e3e3' : '1px solid #4d148c'}" >
+                              <textarea cols="30" rows="5" placeholder="与我们分享您的经历。。。" formControlName="feedback"></textarea>
+                            </div>
+                            <div class="review-button" id="feedback-submit">
+                                    <button class="fedex-button fedex-button-orange" type="submit" [disabled]="buttonIsDisabled" [ngStyle]="{'background-color':!allowSubmit=== true ? '#8e8e8e' : '#FF6200' ,'color':!allowSubmit=== true ? '#fff' : '#FFF' ,'border':!allowSubmit === true ? 'border: solid 2px #8e8e8e' : '2px solid #FF6200'}" (click)=sendFeedback()>发送</button>
+                            </div>
+                          </div>
+                        </div>
+                        </form>
+                        <div id="thankyou-msg" *ngIf="disableCommentsection=='yes'">
+                            <h3>感谢</h3>
+                            <span>您提供的反馈!</span>
+                        </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+            
+        </div>
+    </div>
+</div>

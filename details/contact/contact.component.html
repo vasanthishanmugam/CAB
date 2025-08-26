@@ -1,0 +1,450 @@
+<div>
+    <!-- Contact -->
+    <form [formGroup]="billingForm" novalidate>
+
+        <form [formGroup]="contactForm" novalidate>
+            <div class="contact-section" id="contactsection">
+                <h3>联系信息</h3>
+                <div class="contact-container">
+                    <div class="row">
+                        <div class="half-width">
+                            <div class="full-name-field">
+                                <mat-form-field>
+                                    <input matInput placeholder="姓名(必须与居民身份证一致) *" type="text" formControlName="userName"
+                                        maxlength="10">
+                                </mat-form-field>
+                                <span class="error-message" *ngIf="!contactForm.controls['userName'].valid && contactForm.controls['userName'].touched &&contactForm.value.userName!=null">抱输入的资料/格式不正确，请重新输入。.</span>
+                                <span class="error-message" *ngIf="contactForm.value.userName==null && contactForm.controls['userName'].touched">抱歉，这是必填字段。</span>
+                            </div>
+                            <div class="title-field">
+                                <mat-form-field>
+                                    <mat-select placeholder="尊称" formControlName="title">
+                                        <mat-option *ngFor="let titleVal of titleValues" [value]="titleVal">
+                                            {{titleVal}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                <span class="error-message" *ngIf="contactForm.value.title==null && contactForm.controls['title'].touched">抱歉，这是必填字段。</span>
+                            </div>
+                        </div>
+                        <div class="half-width">
+                            <div class="position-field">
+                                <mat-form-field>
+                                    <input matInput placeholder="公司职位 *" type="text" formControlName="designation"
+                                        maxlength="20">
+                                </mat-form-field>
+                                <span class="error-message" *ngIf="contactForm.value.designation==null && contactForm.controls['designation'].touched">抱歉，这是必填字段。</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="half-width">
+                            <div class="email-field">
+                                <mat-form-field>
+                                    <input matInput placeholder="电子邮箱 *" type="email" formControlName="email" maxlength="50">
+                                </mat-form-field>
+                                <span class="error-message" *ngIf="!contactForm.controls['email'].valid && contactForm.controls['email'].touched  && contactForm.value.email!=null">请输入有效电子邮件地址。</span>
+                                <span class="error-message" *ngIf="contactForm.value.email==null && contactForm.controls['email'].touched">请输入有效电子邮件地址。</span>
+                            </div>
+                        </div>
+                        <div class="half-width">
+                            <div class="mobile-number-field help-tooltip">
+                                <mat-form-field>
+                                    <input matInput placeholder="移动电话号码 1 *" allowNumber="true" type="text"
+                                        formControlName="mobileNumber1" maxlength="11">
+                                </mat-form-field>
+                                <span class="error-message" *ngIf="!contactForm.controls['mobileNumber1'].valid && contactForm.controls['mobileNumber1'].touched &&contactForm.value.mobileNumber1!=null">请输入有效电话号码。</span>
+                                <span class="error-message" *ngIf="contactForm.value.mobileNumber1==null && contactForm.controls['mobileNumber1'].touched">请输入有效电话号码。</span>
+                                <div class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlpMob1==true, 'default-help-icon':hlpMob1==false}"
+                                        (click)="enableHelptext('hlpMob1')"></span></div>
+                                <div class="help-text" *ngIf='hlpMob1' [ngStyle]="{'display': hlpMob1==true? 'block': 'none'}">请与联系人对应，可接受账号信用审核，发票和对账等提醒短信。</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="half-width">
+                            <div class="city-code-field">
+                                <mat-form-field>
+                                    <input matInput placeholder="城市区号 - 固定电话号码 - 电话分机号码" allowPhoneNumber="true" type="text"
+                                        formControlName="phoneNumber" minlength="7" maxlength="25">
+                                </mat-form-field>
+                                <span class="error-message" *ngIf="!contactForm.controls['phoneNumber'].valid && contactForm.controls['phoneNumber'].touched &&contactForm.value.phoneNumber!=null">请输入有效电话号码。</span>
+
+                            </div>
+                        </div>
+                        <div class="half-width">
+                            <div class="mobile-number2-field help-tooltip">
+                                <mat-form-field>
+                                    <input matInput placeholder="移动电话号码 2" maxlength="11" allowNumber="true" type="text"
+                                        formControlName="mobileNumber2">
+                                </mat-form-field>
+                                <div class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlpMob2==true, 'default-help-icon':hlpMob2==false}"
+                                        (click)="enableHelptext('hlpMob2')"></span></div>
+                                <div class="help-text" *ngIf='hlpMob2' [ngStyle]="{'display': hlpMob2==true? 'block': 'none'}">如果您没有固定电话号码，请提供另一个移动电话号码。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Company Details -->
+            <div class="company-section" id="companysection">
+                <h3>公司信息</h3>
+                <div class="company-container">
+                    <mat-form-field>
+                        <input matInput placeholder="公司中文名称(必须与营业执照注册一致) *" maxlength="45" type="text" minlength="2"
+                            formControlName="companyNameCN">
+                    </mat-form-field>
+                    <span class="error-message" *ngIf="!contactForm.controls['companyNameCN'].valid && contactForm.controls['companyNameCN'].touched &&contactForm.value.companyNameCN!=null">输入的资料/格式不正确，请重新输入。</span>
+                    <span class="error-message" *ngIf="contactForm.value.companyNameCN==null && contactForm.controls['companyNameCN'].touched">抱歉，这是必填字段。</span>
+                    <mat-form-field>
+                        <input matInput placeholder="公司英文名称(若无英文名称，请用汉语拼音) *" maxlength="60" type="text" minlength="4"
+                            formControlName="companyNameEN">
+                    </mat-form-field>
+                    <span class="error-message" *ngIf="!contactForm.controls['companyNameEN'].valid && contactForm.controls['companyNameEN'].touched &&contactForm.value.companyNameEN!=null">输入的资料/格式不正确，请重新输入。</span>
+                    <span class="error-message" *ngIf="contactForm.value.companyNameEN==null && contactForm.controls['companyNameEN'].touched">抱歉，这是必填字段。</span>
+                    <div class="taxpayer help-tooltip">
+                        <mat-form-field>
+                            <input matInput placeholder="纳税人识别号或统一社会信用代码 *" type="text" maxlength="18" formControlName="taxPayerID">
+                        </mat-form-field>
+                        <span class="error-message" *ngIf="!contactForm.controls['taxPayerID'].valid && contactForm.controls['taxPayerID'].touched &&contactForm.value.taxPayerID!=null">请输入有效纳税人识别号或统一社会信用代码。</span>
+                        <span class="error-message" *ngIf="contactForm.value.taxPayerID==null && contactForm.controls['taxPayerID'].touched">抱歉，这是必填字段。</span>
+                        <div class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlpTax==true, 'default-help-icon':hlpTax==false}"
+                                (click)="enableHelptext('hlpTax')"></span></div>
+                        <div class="help-text" *ngIf='hlpTax' [ngStyle]="{'display': hlpTax==true? 'block': 'none'}">三证合一”后，营业执照由原来15位的工商注册号改为18位的统一社会信用代码。</div>
+                    </div>
+                    <div class="half-width help-tooltip">
+                        <mat-form-field>
+                            <mat-select placeholder="营业执照性质 *" formControlName="businessType">
+                                <mat-option *ngFor="let businessTypeVal of businessTypeValues" [value]="businessTypeVal">
+                                    {{businessTypeVal}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <span class="error-message" *ngIf="!contactForm.controls['businessType'].valid && contactForm.controls['businessType'].touched &&contactForm.value.businessType!=null">Please
+                            enter the type of Business license</span>
+                        <span class="error-message" *ngIf="contactForm.value.businessType==null && contactForm.controls['businessType'].touched">抱歉，这是必填字段。</span>
+                        <div class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlpbType==true, 'default-help-icon':hlpbType==false}"
+                                (click)="enableHelptext('hlpbType')"></span></div>
+                        <div class="help-text" *ngIf='hlpbType' [ngStyle]="{'display': hlpbType==true? 'block': 'none'}">
+                            请选择贵司的营业执照的相应类型
+                        </div>
+                    </div>
+                    <div class="half-width help-tooltip">
+                        <mat-form-field>
+                            <mat-select placeholder="公司业务性质 *" formControlName="businessNature" (change)="natureOther($event.value)">
+                                <mat-option *ngFor="let businessNatureVal of businessNatureValues" [value]="businessNatureVal">
+                                    {{businessNatureVal}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <span class="error-message" *ngIf="!contactForm.controls['businessNature'].valid && contactForm.controls['businessNature'].touched &&contactForm.value.businessNature!=null">Please
+                            enter valid company address.</span>
+                        <span class="error-message" *ngIf="contactForm.value.businessNature==null && contactForm.controls['businessNature'].touched">抱歉，这是必填字段。</span>
+                        <div class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlpbNature==true, 'default-help-icon':hlpbNature==false}"
+                                (click)="enableHelptext('hlpbNature')"></span></div>
+                        <div class="help-text" *ngIf='hlpbNature' [ngStyle]="{'display': hlpbNature==true? 'block': 'none'}">
+                            请选择适当的营业执照类型。
+                        </div>
+                    </div>
+                    <div *ngIf="showbusinessNatureOther">
+                        <div formGroupName="NatureOthersForm">
+                            <mat-form-field>
+                                <input matInput placeholder="请提供贵公司业务性质。" type="text" formControlName="businessNatureOther"
+                                    maxlength="15">
+                            </mat-form-field>
+                            <span class="error-message" *ngIf="contactForm.get('NatureOthersForm.businessNatureOther').value==null && contactForm.get('NatureOthersForm.businessNatureOther').touched">抱歉，这是必填信息。</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="small-width province-dropdown">
+                            <mat-form-field>
+                                <mat-select placeholder="省份/直辖市 *" [(value)]="selected" formControlName="provinceList">
+                                    <mat-option disabled *ngFor="let provinceListVal of provinceListValues" [value]="provinceListVal">
+                                        {{provinceListVal}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div class="small-width help-tooltip">
+                            <mat-form-field>
+                                <input matInput placeholder="城市 *" value="只适用于广州" disabled>
+                            </mat-form-field>
+                            <div class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlpcCity==true, 'default-help-icon':hlpcCity==false}"
+                                    (click)="enableHelptext('hlpcCity')"></span></div>
+                            <div class="help-text" *ngIf='hlpcCity' [ngStyle]="{'display': hlpcCity==true? 'block': 'none'}">
+                                此表格仅适用于广州。 其他城市请<a href="https://www.fedex.com/cn/registration" target="_blank">点击这里</a>
+                            </div>
+                        </div>
+                        <div class="small-width">
+                            <mat-form-field>
+                                <input matInput placeholder="邮政编码 *" maxlength="6" allowNumber="true" type="text"
+                                    formControlName="postalCode1">
+                            </mat-form-field>
+                            <span class="error-message" *ngIf="!contactForm.controls['postalCode1'].valid && contactForm.controls['postalCode1'].touched &&contactForm.value.postalCode1!=null">输入的资料/格式不正确，请重新输入。</span>
+                            <span class="error-message" *ngIf="contactForm.value.postalCode1==null && contactForm.controls['postalCode1'].touched">抱歉，这是必填字段。</span>
+                        </div>
+                        <mat-form-field>
+                            <input matInput placeholder="公司营业执照注册地址 *" type="text" formControlName="companyAddress">
+                        </mat-form-field>
+                        <span class="error-message" *ngIf="!contactForm.controls['companyAddress'].valid && contactForm.controls['companyAddress'].touched &&contactForm.value.compnayAdr!=null">输入的资料/格式不正确，请重新输入。</span>
+                        <span class="error-message" *ngIf="contactForm.value.companyAddress==null && contactForm.controls['companyAddress'].touched">抱歉，这是必填字段。</span>
+                    </div>
+
+                    <!-- <div class="pickup-address">
+                        取件地址是否和贵司账单地址一致?
+                    </div>
+
+                    <mat-radio-group (change)="ChangepickupOption()" formControlName="pickupOption" class="example-radio-group">
+                        <mat-radio-button *ngFor="let pickVal of pickupValues" [value]="pickVal">
+                            {{pickVal}}
+                        </mat-radio-button>
+                        <span class="error-message" *ngIf="isContinueClick && !contactForm.get('pickupOption').value">抱歉，这是必填字段。</span>
+
+                    </mat-radio-group>
+
+                    <div class="row" *ngIf="contactForm.get('pickupOption').value =='否'">
+                        <div formGroupName="ShipValForm">
+
+                            <br /><br />
+                            <mat-form-field>
+                                <input matInput placeholder="取件地址" type="text" formControlName="shippingAddress">
+                            </mat-form-field>
+                            <span class="error-message" *ngIf="!contactForm.get('ShipValForm.shippingAddress').valid && contactForm.get('ShipValForm.shippingAddress').touched && contactForm.get('ShipValForm.shippingAddress').value!=null">抱歉，这是必填字段。</span>
+                            <span class="error-message" *ngIf="contactForm.get('ShipValForm.shippingAddress').value==null && contactForm.get('ShipValForm.shippingAddress').touched">抱歉，这是必填字段。</span>
+                            <div class="small-width province-dropdown">
+                                <mat-form-field>
+                                    <mat-select placeholder="省份/直辖市" [(value)]="selected">
+                                        <mat-option disabled *ngFor="let provinceListVal of provinceListValues" [value]="provinceListVal">
+                                            {{provinceListVal}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="small-width help-tooltip">
+                                <mat-form-field>
+                                    <input matInput placeholder="城市" value="只适用于广州" disabled>
+                                </mat-form-field>
+                                <div class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlppCity==true, 'default-help-icon':hlppCity==false}"
+                                        (click)="enableHelptext('hlppCity')"></span></div>
+                                <div class="help-text" *ngIf='hlppCity' [ngStyle]="{'display': hlppCity==true? 'block': 'none'}">
+                                    此表格仅适用于广州。 其他城市请<a href="https://www.fedex.com/cn/registration" target="_blank">点击这里</a>
+                                </div>
+                            </div>
+                            <div class="small-width">
+                                <mat-form-field>
+                                    <input matInput placeholder="邮政编码" allowNumber="true" minlength="6" maxlength="6"
+                                        type="text" formControlName="postalCode3">
+                                </mat-form-field>
+                                <span class="error-message" *ngIf="!contactForm.get('ShipValForm.postalCode3').valid && contactForm.get('ShipValForm.postalCode3').touched &&contactForm.get('ShipValForm.postalCode3').value!=null">输入的资料/格式不正确，请重新输入。</span>
+                                <span class="error-message" *ngIf="contactForm.get('ShipValForm.postalCode3').value==null && contactForm.get('ShipValForm.postalCode3').touched">抱歉，这是必填字段。</span>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+
+                <div class="continue-button" *ngIf="!bothvalidForms">
+                    <button class="fedex-button fedex-button-orange" type="submit" (click)="isContinueClick=true ; validateContinue()">继续</button>
+                </div>
+
+            </div>
+
+            <div class="disableBillingShipping" *ngIf="!bothvalidForms">
+                <span>帐单资料</span>
+                <span>托运需求</span>
+            </div>
+
+
+        </form>
+
+        <!-- Billing -->
+        <div id="Billing-Shipping" class="showBillingShipping" *ngIf='bothvalidForms'>
+            <div class="billing-section" id="billingsection">
+                <h3>账单信息</h3>
+                <div class="billing-info-text">
+                    <p><b>请注意: </b>账单地址默认为贵司主要取件地址亦即贵司营业执照注册地址,如需在其他地方取件,请联络我们客服以作安排。</p>
+                </div>
+                <div class="billing-container">
+
+
+                    <div class="billing-address-license">
+                        贵司账单地址是否和营业执照注册地址一致? *
+                    </div>
+                    <div class="row">
+                        <mat-radio-group (change)="ChangebillingOption()" class="example-radio-group" formControlName="billingOption">
+                            <mat-radio-button class="example-radio-button" *ngFor="let bilVal of billingValues" [value]="bilVal">
+                                {{bilVal}}
+                            </mat-radio-button>
+                            <span class="error-message" *ngIf="isReviewClick && !billingForm.get('billingOption').value">抱歉，这是必填字段。</span>
+                        </mat-radio-group>
+                    </div>
+                    <div class="company-billing" *ngIf="billingForm.get('billingOption').value =='否(请注明原因及账单地址)'">
+                        <div formGroupName="BillValForm">
+                            <mat-form-field>
+                                <input matInput placeholder="输入理由" type="text" maxlength="30" formControlName="billingEnterReason">
+                            </mat-form-field>
+
+                            <span class="error-message" *ngIf="billingForm.get('BillValForm.billingEnterReason').value==null && billingForm.get('BillValForm.billingEnterReason').touched">抱歉，这是必填字段。</span>
+                            <mat-form-field>
+                                <input matInput placeholder="账单地址" type="text" formControlName="billingAddress">
+                            </mat-form-field>
+                            <span class="error-message" *ngIf="!billingForm.get('BillValForm.billingAddress').valid && billingForm.get('BillValForm.billingAddress').touched && billingForm.get('BillValForm.billingAddress').value!=null">抱歉，这是必填字段。</span>
+                            <span class="error-message" *ngIf="billingForm.get('BillValForm.billingAddress').value==null && billingForm.get('BillValForm.billingAddress').touched">抱歉，这是必填字段。</span>
+                            <div class="row">
+                                <div class="small-width province-dropdown">
+                                    <mat-form-field>
+                                        <mat-select placeholder="省份/直辖市" [(value)]="selected" disabled>
+                                            <mat-option *ngFor="let provinceListVal of provinceListValues" [value]="provinceListVal">
+                                                {{provinceListVal}}
+                                            </mat-option>
+
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="small-width help-tooltip">
+                                    <mat-form-field>
+                                        <input matInput placeholder="城市" value="只适用于广州" disabled>
+                                    </mat-form-field>
+                                    <div class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlpbCity==true, 'default-help-icon':hlpbCity==false}"
+                                            (click)="enableHelptext('hlpbCity')"></span></div>
+                                    <div class="help-text" *ngIf='hlpbCity' [ngStyle]="{'display': hlpbCity==true? 'block': 'none'}">
+                                        此表格仅适用于广州。 其他城市请<a href="https://www.fedex.com/cn/registration" target="_blank">点击这里</a>
+                                    </div>
+                                </div>
+                                <div class="small-width">
+                                    <mat-form-field>
+                                        <input matInput placeholder="邮政编码" allowNumber="true" formControlName="postalCode2"
+                                            minlength="6" maxlength="6" type="text">
+                                    </mat-form-field>
+
+                                    <span class="error-message" *ngIf="!billingForm.get('BillValForm.postalCode2').valid && billingForm.get('BillValForm.postalCode2').touched && billingForm.get('BillValForm.postalCode2').value!=null">输入的资料/格式不正确，请重新输入。</span>
+                                    <span class="error-message" *ngIf="billingForm.get('BillValForm.postalCode2').value==null && billingForm.get('BillValForm.postalCode2').touched">抱歉，这是必填字段。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- <div class="half-width">
+                        <mat-form-field>
+                            <input matInput placeholder="开户银行名称" type="text" formControlName="bankName" maxlength="30">
+                        </mat-form-field>
+                        <span class="error-message" *ngIf="!billingForm.controls['bankName'].valid && billingForm.controls['bankName'].touched && billingForm.value.bankName!=null">抱歉，这是必填字段。</span>
+                        <span class="error-message" *ngIf="billingForm.value.bankName==null && billingForm.controls['bankName'].touched">抱歉，这是必填字段。</span>
+                    </div>
+                    <div class="half-width">
+                        <mat-form-field>
+                            <input matInput placeholder="开户银行账号" minlength="12" maxlength="40" allowPhoneNumber="true"
+                                type="text" formControlName="bankACNumber">
+                        </mat-form-field>
+
+                        <span class="error-message" *ngIf="!billingForm.controls['bankACNumber'].valid && billingForm.controls['bankACNumber'].touched && billingForm.value.bankACNumber!=null">输入的资料/格式不正确，请重新输入。</span>
+                        <span class="error-message" *ngIf="billingForm.value.bankACNumber==null && billingForm.controls['bankACNumber'].touched">请输入有效电话号码。</span>
+                    </div> -->
+
+                    <!-- <div class="tick-box">
+                        <mat-checkbox formControlName="billingCheckbox"> 如果大部分的托运费用会记账到企业的账户，请在方格中打勾。</mat-checkbox>
+                    </div> -->
+
+                    <div class="tax-payer help-tooltip">
+                        
+                        纳税人类别 *
+                        <span class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlptTax==true, 'default-help-icon':hlptTax==false}"
+                                (click)="enableHelptext('hlptTax')"></span></span>
+                        <div class="help-text" *ngIf='hlptTax' [ngStyle]="{'display': hlptTax==true? 'block': 'none'}">
+                            如果您不清楚贵司的类别，请咨询您的会计部或浏览国家税务总局网站了解http://12366.chinatax.gov.cn/WsbsBLH_wsbsMain.do
+                            或致电12366纳税人服务热线提供纳税人名称以及纳税人识别号获取当地税务局协助。
+                        </div>
+                    </div>                    
+
+                    <mat-radio-group (change)="ChangestatementOption()" class="example-radio-group" formControlName="statementOption">
+                        <mat-radio-button class="example-radio-button" *ngFor="let statementVal of statementValues"
+                            [value]="statementVal">
+                            {{statementVal}}
+                        </mat-radio-button>
+                        <span class="error-message" *ngIf="isReviewClick && !billingForm.get('statementOption').value">抱歉，这是必填字段。</span>
+
+                    </mat-radio-group>
+                    <div class="row statement-val-form" *ngIf="billingForm.get('statementOption').value =='增值税一般纳税人'">
+                        <div formGroupName="StateValForm">
+                            <div class="half-width">
+                                <mat-form-field>
+                                    <input matInput placeholder="电子邮箱 1" type="email" maxlength="50" formControlName="billingEmail1">
+                                </mat-form-field>
+
+                                <span class="error-message" *ngIf="!billingForm.get('StateValForm.billingEmail1').valid && billingForm.get('StateValForm.billingEmail1').touched && billingForm.get('StateValForm.billingEmail1').value!=null">
+                                    请输入有效电子邮件地址。</span>
+                                <span class="error-message" *ngIf="billingForm.get('StateValForm.billingEmail1').value==null && billingForm.get('StateValForm.billingEmail1').touched">抱歉，这是必填字段。</span>
+                            </div>
+                            <div class="half-width">
+                                <mat-form-field>
+                                    <input matInput placeholder="电子邮箱 2 " type="email" formControlName="billingEmail2"
+                                        maxlength="50">
+                                </mat-form-field>
+
+                                <span class="error-message" *ngIf="!billingForm.get('StateValForm.billingEmail2').valid && billingForm.get('StateValForm.billingEmail2').touched && billingForm.get('StateValForm.billingEmail2').value!=null">
+                                    请输入有效电子邮件地址。</span>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shipping-section" id="shippingsection">
+                <h3>托运需求</h3>
+                <div class="shipping-container">
+
+                    <div class="tick-box help-tooltip">
+                        <!-- <mat-checkbox formControlName="shippingCheckbox"> -->
+                            您在一周内需要托运服务吗?
+                        <!-- </mat-checkbox> -->
+                        <span class="help-icon"><span class="default-help-icon" [ngClass]="{'close-help-icon':hlpsNeed==true, 'default-help-icon':hlpsNeed==false}"
+                                (click)="enableHelptext('hlpsNeed')"></span></span>
+                        <div class="help-text" *ngIf='hlpsNeed' [ngStyle]="{'display': hlpsNeed==true? 'block': 'none'}">
+                            我们完全了解您的所需，在我们处理您的月结信用申请的同时，
+                            我们可为你的第一票货件提供临时信用。要享用这项服务，请您在联邦快递员上门取件时，按照文件上的指示把所需文件连同货件一并交给我们。
+                        </div>
+                    </div>
+                    <mat-radio-group formControlName="taxTypeOption">
+                        <mat-radio-button class="example-radio-button tax-payer-option" *ngFor="let taxTypeVal of taxTypeValues" [value]="taxTypeVal">
+                            {{taxTypeVal}}
+                        </mat-radio-button>
+                        <span class="error-message" *ngIf="isReviewClick && !billingForm.get('taxTypeOption').value">抱歉，这是必填字段。</span>
+                    </mat-radio-group>
+                    <br /><br />
+                    <div class="shipping-statment">
+                        如果您在托运上有任何需求，请于以下填写。
+                    </div>
+                    <mat-form-field>
+                        <input matInput placeholder="(可选填)" type="text" formControlName="shippingNeeds" maxlength="100">
+                    </mat-form-field>
+                </div>
+            </div>
+
+
+            <div class="review-button">
+                <button class="fedex-button fedex-button-orange" type="submit" (click)="isReviewClick=true;validateReview()">审核表格</button>
+            </div>
+
+        </div>
+
+    </form>
+
+
+</div>
+
+<!-- Yes No Modal -->
+<div class="modal " id="errorModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <span class="pull-right" data-dismiss="modal"><img src="../../../assets/images/icon-close-error.svg" class="close-erro-icon"
+                    alt="Close" /></span>
+            <div class="errormsg">
+                <img src="../../../assets/images/icon-exclamatory.svg" class="exclamatory-icon" alt="Error Message" />
+                <span class="error-text">请填写必填字段</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a class="disp1"  id="errorModal_ID"  data-toggle="modal"  href='#errorModal'></a>
